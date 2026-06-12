@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sadiya Afrin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            background-color: #000;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            transition: opacity 1.5s cubic-bezier(0.25, 1, 0.5, 1), visibility 1.5s;
+        }
+
+        /* --- পেজ ১: সিনেমাটিক ৩ডি এক্সপেরিএন্স --- */
+        #page1 {
+            background: url('https://h.top4top.io/p_3815xfrti0.png') center/cover no-repeat;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+            cursor: pointer;
+        }
+
+        /* ছবির মাঝখানের হার্টটিকে জীবন্ত করার ৩ডি ট্রিক */
+        .image-heart-trigger {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+            animation: pulse3D 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse3D {
+            0%, 100% { transform: scale(1) rotateX(5deg) rotateY(-5deg); filter: drop-shadow(0 0 15px rgba(255,215,0,0.3)); }
+            50% { transform: scale(1.08) rotateX(-5deg) rotateY(5deg); filter: drop-shadow(0 0 35px rgba(255,46,99,0.8)); }
+        }
+
+        /* ব্যাকগ্রাউন্ডে মৃদু লাভ ইফেক্ট */
+        .ambient-heart {
+            position: absolute;
+            background: rgba(255, 30, 70, 0.5);
+            clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+            animation: floatAmbient infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes floatAmbient {
+            0% { transform: translateY(105vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- পেজ ২: গর্জিয়াস সূর্যাস্ত ও ৩ডি গোল্ডেন প্রোপোজাল --- */
+        #page2 {
+            /* এখানে আপনার ২য় ফুলওয়ালা ছবির টপ৪টপ ডিরেক্ট লিংকটি বসাবেন */
+            background: url('https://e.top4top.io/p_3815gvfym0.jpeg') center/cover no-repeat;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* প্রিমিয়াম ৩ডি টেক্সট ডিজাইন */
+        .premium-proposal {
+            text-align: center;
+            z-index: 10;
+            transform: translateZ(50px) scale(0.7);
+            opacity: 0;
+            transition: all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #page2.active .premium-proposal {
+            transform: translateZ(50px) scale(1);
+            opacity: 1;
+        }
+
+        .main-text {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #ffffff;
+            /* রাজকীয় রেড ও গোল্ডেন ৩ডি শ্যাডো ইফেক্ট */
+            text-shadow: 
+                0 1px 0 #ccc, 0 2px 0 #c5c5c5, 0 3px 0 #bbb, 0 4px 0 #b0b0b0, 
+                0 5px 0 #a5a5a5, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 
+                0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 0 5px 10px rgba(0,0,0,.25), 
+                0 10px 10px rgba(0,0,0,.2), 0 20px 20px rgba(0,0,0,.15),
+                0 0 20px #ff2e63, 0 0 40px #ff2e63;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+
+        .name-text {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #ffd700;
+            display: block;
+            margin-top: 10px;
+            /* গোল্ডেন গ্লো এবং ৩ডি লাক্সারি ইফেক্ট */
+            text-shadow: 
+                0 1px 0 #bfa100, 0 2px 0 #a68c00, 0 3px 0 #8c7600,
+                0 5px 10px rgba(0,0,0,0.4),
+                0 0 20px #ffd700, 0 0 50px #ffaa00;
+            animation: goldGlow 2s infinite alternate;
+        }
+
+        @keyframes goldGlow {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.03); }
+        }
+
+        /* রঙ-বেরঙের লাভ রেইন */
+        .rain-heart {
+            position: absolute;
+            top: -50px;
+            background: var(--color);
+            clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+            animation: fallDown infinite linear;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        @keyframes fallDown {
+            0% { transform: translateY(0) scale(0.4) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(105vh) scale(1.3) rotate(360deg); opacity: 0; }
+        }
+
+        .hint-btn {
+            position: absolute;
+            bottom: 40px;
+            color: #ffffff;
+            font-size: 1.1rem;
+            background: rgba(179, 0, 33, 0.85);
+            padding: 12px 28px;
+            border-radius: 50px;
+            box-shadow: 0 0 15px #ff2e63;
+            pointer-events: none;
+            animation: pulse 1.6s infinite;
+            letter-spacing: 1px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- পেজ ১ -->
+    <div id="page1" class="page" onclick="nextPage()">
+        <div id="ambient-container"></div>
+        
+        <!-- এই ট্রিগারটি ছবির মাঝখানের হার্টটিকে ৩ডি পালস ইফেক্ট দেবে -->
+        <div class="image-heart-trigger"></div>
+
+        <div class="hint-btn">মাঝখানের হার্টে ক্লিক করো... ❤️</div>
+    </div>
+
+    <!-- পেজ ২ -->
+    <div id="page2" class="page">
+        <div id="rain-container"></div>
+
+        <!-- লাক্সারি ৩ডি প্রোপোজাল টেক্সট -->
+        <div class="premium-proposal">
+            <h1 class="main-text">I Love You <br> <span class="name-text">Sadiya Afrin</span></h1>
+        </div>
+    </div>
+
+    <script>
+        /* --- পেজ ১: মৃদু লাভ তৈরি --- */
+        const ambientContainer = document.getElementById('ambient-container');
+        for (let i = 0; i < 35; i++) {
+            const h = document.createElement('div');
+            h.classList.add('ambient-heart');
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDelay = Math.random() * 6 + 's';
+            h.style.animationDuration = Math.random() * 4 + 4 + 's';
+            const size = Math.random() * 14 + 8;
+            h.style.width = size + 'px';
+            h.style.height = size + 'px';
+            ambientContainer.appendChild(h);
+        }
+
+        /* --- পেজ ২: রূপান্তর লজিক --- */
+        function nextPage() {
+            document.getElementById('page1').style.opacity = '0';
+            document.getElementById('page1').style.visibility = 'hidden';
+            
+            const p2 = document.getElementById('page2');
+            p2.style.opacity = '1';
+            p2.style.visibility = 'visible';
+            p2.classList.add('active');
+            
+            startLoveRain();
+        }
+
+        /* --- পেজ ২: প্রিমিয়াম লাভ রেইন --- */
+        const rainContainer = document.getElementById('rain-container');
+        const colors = ['#ff2a54', '#ff712a', '#ff2ae0', '#00f5d4', '#fee440', '#ffffff'];
+
+        function startLoveRain() {
+            setInterval(() => {
+                const drop = document.createElement('div');
+                drop.classList.add('rain-heart');
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.animationDuration = Math.random() * 2 + 3 + 's'; // ৩ থেকে ৫ সেকেন্ডে পড়বে
+                
+                const size = Math.random() * 18 + 10;
+                drop.style.width = size + 'px';
+                drop.style.height = size + 'px';
+                
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                drop.style.setProperty('--color', randomColor);
+                
+                rainContainer.appendChild(drop);
+
+                setTimeout(() => { drop.remove(); }, 5000);
+            }, 120); // লাভ পড়ার ঘনত্ব আরেকটু বাড়ানো হয়েছে
+        }
+    </script>
+</body>
+</html>
